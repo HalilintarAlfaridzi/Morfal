@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+  --font-display: "Cormorant Garamond", serif;
+  --color-ink: #111111;
+  --color-ivory: #f7f3e8;
+  --color-gold: #c8a75d;
+  --color-brown: #12352f;
+  --color-charcoal: #182321;
+  --color-muted: #65706b;
+  --color-beige: #d8cfbc;
+  --color-sand: #ece5d6;
+  --color-emerald: #06251f;
+  --color-oyster: #f5f1e7;
+  --color-steel: #9aa3a0;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-oyster font-sans text-charcoal antialiased;
+    background-image:
+      linear-gradient(180deg, rgba(6, 37, 31, 0.06), rgba(245, 241, 231, 0.98) 320px),
+      linear-gradient(180deg, rgba(245, 241, 231, 1), rgba(255, 255, 255, 1));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+
+  ::selection {
+    background: rgba(176, 141, 87, 0.24);
+    color: #111111;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-shell {
+    @apply py-14 sm:py-16 lg:py-20;
+  }
+
+  .card-premium {
+    @apply rounded-lg border border-beige bg-white shadow-[0_18px_50px_rgba(6,37,31,0.08)];
+  }
+
+  .card-dark {
+    @apply rounded-lg border border-white/10 bg-emerald text-ivory shadow-[0_26px_80px_rgba(6,37,31,0.26)];
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 rounded px-5 py-3 text-sm font-bold transition duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-oyster disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-emerald text-ivory hover:-translate-y-0.5 hover:bg-ink;
+  }
+
+  .btn-secondary {
+    @apply bg-gold text-ink hover:-translate-y-0.5 hover:bg-[#d8bb72];
+  }
+
+  .btn-outline {
+    @apply border border-beige bg-white text-emerald hover:-translate-y-0.5 hover:border-gold hover:text-ink;
+  }
+
+  .btn-inverse {
+    @apply border border-white/20 bg-white/5 text-ivory hover:-translate-y-0.5 hover:border-gold hover:bg-white/10 hover:text-gold;
+  }
+
+  .btn-whatsapp {
+    @apply bg-[#25D366] text-white hover:-translate-y-0.5 hover:bg-[#1fb95b];
+  }
+
+  .input-premium {
+    @apply w-full rounded border border-beige bg-white px-4 py-3 text-sm text-charcoal placeholder:text-muted shadow-sm transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
+
+  .select-premium {
+    @apply w-full rounded border border-beige bg-white px-4 py-3 text-sm text-charcoal shadow-sm transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
+
+  .label-chip {
+    @apply inline-flex items-center rounded border border-gold/35 bg-gold/10 px-3 py-1 text-[0.72rem] font-bold uppercase text-gold;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded border border-beige bg-white px-3 py-1.5 text-sm text-charcoal shadow-sm;
+  }
+}
