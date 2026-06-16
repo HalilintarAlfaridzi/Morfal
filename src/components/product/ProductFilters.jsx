@@ -13,28 +13,40 @@ export default function ProductFilters({
   resetFilters
 }) {
   return (
-    <section className="card-premium p-5 sm:p-6 lg:p-8">
-      <div className="grid gap-4 lg:grid-cols-12">
-        <label className="relative block lg:col-span-5">
-          <span className="sr-only">Search products</span>
-          <IconSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-          <input
-            type="search"
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-            placeholder="Search product, category, color, or material"
-            className="input-premium pl-11"
-          />
-        </label>
+    <section className="rounded-lg border border-beige bg-white/95 p-4 shadow-[0_14px_38px_rgba(6,37,31,0.07)] sm:p-5">
+      <div className="grid gap-4 lg:grid-cols-[minmax(260px,1.4fr)_minmax(190px,0.75fr)_minmax(190px,0.75fr)_auto] lg:items-end">
+        <div>
+          <label
+            htmlFor="product-search"
+            className="mb-2 block text-xs font-semibold uppercase text-muted"
+          >
+            Search
+          </label>
+          <div className="relative">
+            <IconSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+            <input
+              id="product-search"
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Product, category, color, or material"
+              className="input-premium h-12 pl-11"
+            />
+          </div>
+        </div>
 
-        <div className="lg:col-span-3">
-          <label className="mb-2 block text-xs font-semibold uppercase text-muted">
+        <div>
+          <label
+            htmlFor="product-price"
+            className="mb-2 block text-xs font-semibold uppercase text-muted"
+          >
             Price
           </label>
           <select
+            id="product-price"
             value={selectedPrice}
             onChange={(event) => setSelectedPrice(event.target.value)}
-            className="select-premium"
+            className="select-premium h-12"
           >
             {priceOptions.map((option) => (
               <option key={option} value={option}>
@@ -44,14 +56,18 @@ export default function ProductFilters({
           </select>
         </div>
 
-        <div className="lg:col-span-3">
-          <label className="mb-2 block text-xs font-semibold uppercase text-muted">
+        <div>
+          <label
+            htmlFor="product-color"
+            className="mb-2 block text-xs font-semibold uppercase text-muted"
+          >
             Color
           </label>
           <select
+            id="product-color"
             value={selectedColor}
             onChange={(event) => setSelectedColor(event.target.value)}
-            className="select-premium"
+            className="select-premium h-12"
           >
             {colorOptions.map((option) => (
               <option key={option} value={option}>
@@ -61,11 +77,11 @@ export default function ProductFilters({
           </select>
         </div>
 
-        <div className="lg:col-span-1 lg:self-end">
+        <div>
           <Button
             variant="outline"
             onClick={resetFilters}
-            className="w-full justify-center"
+            className="h-12 w-full justify-center px-4 lg:w-auto lg:min-w-28"
             leadingIcon={<IconFilter className="h-4 w-4" />}
           >
             Reset
