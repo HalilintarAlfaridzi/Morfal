@@ -1,58 +1,31 @@
 import Button from "../common/Button";
 import { IconFilter, IconSearch } from "../common/Icons";
 
-const brandOptions = ["All Brands", "MORFAL"];
-const priceOptions = [
-  "All Prices",
-  "Under Rp300.000",
-  "Rp300.000 - Rp500.000",
-  "Rp500.000 - Rp800.000",
-  "Above Rp800.000"
-];
-const colorOptions = ["All Colors", "Black", "Brown", "Dark Brown", "Tan"];
-
 export default function ProductFilters({
   searchTerm,
   setSearchTerm,
-  selectedBrand,
-  setSelectedBrand,
   selectedPrice,
   setSelectedPrice,
+  priceOptions,
   selectedColor,
   setSelectedColor,
+  colorOptions,
   resetFilters
 }) {
   return (
     <section className="card-premium p-5 sm:p-6 lg:p-8">
       <div className="grid gap-4 lg:grid-cols-12">
-        <label className="relative block lg:col-span-4">
+        <label className="relative block lg:col-span-5">
           <span className="sr-only">Search products</span>
           <IconSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
-            placeholder="Search product, brand, category, color, or material"
+            placeholder="Search product, category, color, or material"
             className="input-premium pl-11"
           />
         </label>
-
-        <div className="lg:col-span-2">
-          <label className="mb-2 block text-xs font-semibold uppercase text-muted">
-            Brand
-          </label>
-          <select
-            value={selectedBrand}
-            onChange={(event) => setSelectedBrand(event.target.value)}
-            className="select-premium"
-          >
-            {brandOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
 
         <div className="lg:col-span-3">
           <label className="mb-2 block text-xs font-semibold uppercase text-muted">
@@ -71,7 +44,7 @@ export default function ProductFilters({
           </select>
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-3">
           <label className="mb-2 block text-xs font-semibold uppercase text-muted">
             Color
           </label>

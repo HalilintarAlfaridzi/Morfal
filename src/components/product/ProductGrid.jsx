@@ -8,7 +8,7 @@ export default function ProductGrid({
   tone = "light",
   className,
   emptyTitle = "No products found.",
-  emptyDescription = "Try changing the keyword, brand, price range, or color filter.",
+  emptyDescription = "Try changing the keyword, price range, or color filter.",
   onReset
 }) {
   if (!products.length) {

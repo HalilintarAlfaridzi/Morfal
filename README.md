@@ -5,7 +5,7 @@ MORFAL is a frontend-only multi-page luxury formal shoes catalog built with Reac
 ## What It Does
 
 - Presents formal shoe products in a premium, minimalist layout
-- Lets visitors search and filter products by brand, price, and color
+- Lets visitors search products and filter by price and color
 - Shows full product detail pages with gallery, sizes, material, and care information
 - Sends buyers to WhatsApp with a pre-filled order message
 - Includes About, Contact, and FAQ pages for trust and support
